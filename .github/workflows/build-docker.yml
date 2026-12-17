@@ -6,6 +6,7 @@ on:
       - "README.md"
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
   tests:
@@ -34,7 +35,7 @@ jobs:
           file: ./Dockerfile
           platforms: linux/amd64
           push: true
-          tags: zedeus/nitter:latest,zedeus/nitter:${{ github.sha }}
+          tags: notmhmd/nitter:latest,notmhmd/nitter:${{ github.sha }}
 
   build-docker-arm64:
     needs: [tests]
@@ -58,4 +59,4 @@ jobs:
           file: ./Dockerfile.arm64
           platforms: linux/arm64
           push: true
-          tags: zedeus/nitter:latest-arm64,zedeus/nitter:${{ github.sha }}-arm64
+          tags: notmhmd/nitter:latest-arm64,notmhmd/nitter:${{ github.sha }}-arm64
